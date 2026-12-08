@@ -1,13 +1,345 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c18"><meta name="robots" content="noindex,nofollow"><title>YStar DEX | Premium Public Preview</title>
-<style>
-:root{color-scheme:dark;--bg:#080c18;--panel:#152039;--border:#344660;--text:#f8faff;--muted:#b8c7de;--cyan:#53d7e4;--gold:#ffd18a}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,#272253 0%,transparent 40%),radial-gradient(ellipse at 95% 85%,#103b49 0%,transparent 37%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.shell{max-width:1180px;margin:auto;padding:22px 28px 38px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800}.mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#877cff,#3bc6e0);box-shadow:0 9px 32px #6357ff55;font-size:24px}.brand small{color:var(--muted);font-size:12px;letter-spacing:1px;font-weight:500}.network{border:1px solid #506082;background:#17213b;border-radius:999px;padding:8px 13px;color:#cbd8ef;font-size:12px;font-weight:700}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}.eyebrow{font-size:11px;letter-spacing:1.9px;font-weight:800;color:#a6afff;text-transform:uppercase}h1{font-size:clamp(29px,3.4vw,42px);line-height:1.13;margin:8px 0 9px;letter-spacing:-1.2px}.hero p{font-size:14px;max-width:620px;color:var(--muted);margin:0}.hero-tag{border:1px solid #796445;border-radius:13px;padding:11px 14px;background:#30271c;color:#ffdcaa;font-size:12px;font-weight:700;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);gap:20px;align-items:start}.panel,.side-card,.info-panel{background:linear-gradient(155deg,#192440,#101a2e);border:1px solid var(--border);border-radius:22px;box-shadow:0 24px 70px #0004}.panel{padding:25px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}h2{margin:0;font-size:19px;letter-spacing:-.4px}.pill{color:#ffdcaa;border:1px solid #9b713b77;background:#49341c66;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}.token-box{background:#0c1528;border:1px solid #2a3955;border-radius:17px;padding:16px 19px}.token-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}.token-line{display:flex;align-items:center;justify-content:space-between;gap:12px}.token-value{font-size:clamp(28px,4vw,39px);font-weight:700;letter-spacing:-1px}.token-symbol{display:flex;align-items:center;gap:9px;font-weight:800;background:#1b2b47;border:1px solid #354764;border-radius:999px;padding:9px 12px}.coin{display:grid;place-items:center;border-radius:50%;height:26px;width:26px;font-size:11px;font-weight:900}.usdt{background:#23876f}.yst{background:linear-gradient(135deg,#8178ff,#39bed4)}.direction{height:37px;display:grid;place-items:center}.direction span{display:grid;place-items:center;width:37px;height:37px;border:4px solid #15213a;border-radius:14px;background:#253a5c;font-size:20px}.subline{margin-top:8px;font-size:12px;color:var(--muted)}.rule{height:1px;background:#34415b;margin:17px 0}.info-row{display:flex;justify-content:space-between;gap:12px;margin:10px 0;color:var(--muted);font-size:14px}.info-row strong{color:#f3f7ff;text-align:right}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:21px}.button{display:block;text-align:center;font:750 14px system-ui;border-radius:13px;padding:14px 12px;border:1px solid #435775;background:#263a59;color:#e3eeff}.button.disabled{opacity:.55;cursor:not-allowed}.button.primary{background:linear-gradient(135deg,#746aff,#5b80f6);color:white;border-color:transparent}.notice{margin-top:18px;border:1px solid #5d503d;background:#2a251f80;border-radius:14px;padding:15px;color:#f6cf94;font-size:13px}.side{display:grid;gap:16px}.side-card,.info-panel{padding:21px}.side-card h2,.info-panel h2{font-size:18px;margin-bottom:8px}.muted{color:var(--muted);font-size:13px}.status{margin-top:14px;padding:17px;border-radius:13px;border:1px solid #2a3b58;background:#090f1e;color:#c9e3f0;white-space:pre-line;font:13px/1.65 ui-monospace,Consolas,monospace}.steps{display:grid;gap:13px;margin-top:15px}.step{display:flex;gap:12px}.num{display:grid;place-items:center;width:27px;height:27px;border:1px solid #4c5a7c;background:#253454;border-radius:9px;flex-shrink:0;font-weight:800;font-size:12px}.step b{font-size:14px}.step p{font-size:13px;color:var(--muted);margin:2px 0 0}.info-panel{background:linear-gradient(140deg,#16233a,#122d39);border-color:#3a566b}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.metric{background:#0b1829;border:1px solid #344b62;border-radius:13px;padding:13px;min-width:0}.metric-label{display:block;color:#b7c8de;font-size:12px}.metric-value{display:block;font-size:16px;font-weight:800;margin:4px 0}.metric-hint{display:block;color:#9fb3cb;font-size:11px}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.links a{color:#a8e9f3;text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}footer{text-align:center;color:#9baec9;font-size:12px;margin-top:24px}@media(max-width:900px){.hero{display:block}.hero-tag{display:inline-block;margin-top:15px;white-space:normal}.layout{grid-template-columns:1fr}.shell{max-width:720px}.side{grid-template-columns:1fr 1fr}.info-panel{grid-column:1/-1}}@media(max-width:620px){.shell{padding:17px 14px 34px}header{align-items:flex-start;gap:10px}.network{font-size:10px;padding:7px 9px}.hero{margin-bottom:20px}.panel{padding:18px}.side{grid-template-columns:1fr}.info-panel{grid-column:auto}.side-card,.info-panel{padding:18px}h1{font-size:32px}.panel-top{align-items:flex-start}.pill{text-align:center;font-size:10px}.token-value{font-size:32px}.actions{grid-template-columns:1fr}.metric{padding:10px}.metric-value{font-size:14px}}@media(max-width:400px){.brand small{display:none}.token-box{padding:15px}}
-</style></head><body><div class="shell">
-<header><div class="brand"><span class="mark" aria-hidden="true">✦</span><div>YStar <small>DEX</small></div></div><div class="network">BSC MAINNET · PUBLIC PREVIEW</div></header>
-<section class="hero"><div><div class="eyebrow">YStar DEX · Secure swap interface</div><h1>Swap simply. Review confidently.</h1><p>Explore the planned YST / USDT swap experience on BNB Smart Chain. This public preview is display-only; trading is not available.</p></div><div class="hero-tag">Read-only preview · No live swaps</div></section>
-<div class="layout"><main class="panel"><div class="panel-top"><h2>Swap tokens</h2><span class="pill">EXECUTION DISABLED</span></div><div class="token-box"><div class="token-label">You pay · Illustrative pilot amount</div><div class="token-line"><div class="token-value">0.10</div><div class="token-symbol"><span class="coin usdt">₮</span>USDT</div></div><div class="subline">Example amount only · No wallet connection</div></div><div class="direction"><span aria-hidden="true">↓</span></div><div class="token-box"><div class="token-label">You receive · No quote available</div><div class="token-line"><div class="token-value">—</div><div class="token-symbol"><span class="coin yst">Y</span>YST</div></div><div class="subline">Live quotes are not enabled in this preview</div></div><div class="rule"></div><div class="info-row"><span>Slippage tolerance</span><strong>0.50% · Illustrative</strong></div><div class="info-row"><span>Execution mode</span><strong>Read-only / disabled</strong></div><div class="info-row"><span>Network</span><strong>BNB Smart Chain · 56</strong></div><div class="actions"><span class="button disabled" aria-disabled="true">Wallet connection unavailable</span><span class="button disabled" aria-disabled="true">Review unavailable</span></div><div class="notice">◆ This is a public design preview, not a trading application. No wallet requests, approvals, signatures, or swaps can be initiated here.</div></main>
-<aside class="side"><section class="side-card"><h2>Activity &amp; verification</h2><p class="muted">Public preview status</p><div class="status" role="status">PREVIEW MODE
-Wallet connection: Disabled
-On-chain checks: Not running
-Transaction submission: Disabled
-NO TRANSACTION SENT</div></section><section class="side-card"><h2>How this preview works</h2><div class="steps"><div class="step"><span class="num">01</span><div><b>Explore the interface</b><p>See the proposed USDT → YST swap layout.</p></div></div><div class="step"><span class="num">02</span><div><b>Review official references</b><p>Verify the token and AMM contracts independently.</p></div></div><div class="step"><span class="num">03</span><div><b>Trading remains locked</b><p>This page has no transaction-capable code.</p></div></div></div></section><section class="info-panel"><h2>Market overview</h2><p class="muted">Live market values are not loaded in this preview.</p><div class="metric-grid"><div class="metric"><span class="metric-label">YST / USDT price</span><span class="metric-value">—</span><span class="metric-hint">No verified live data</span></div><div class="metric"><span class="metric-label">Pool liquidity</span><span class="metric-value">—</span><span class="metric-hint">No verified live data</span></div><div class="metric"><span class="metric-label">Price impact</span><span class="metric-value">—</span><span class="metric-hint">Not calculated</span></div><div class="metric"><span class="metric-label">Trading access</span><span class="metric-value">Locked</span><span class="metric-hint">Public preview only</span></div></div><div class="links"><a href="https://bscscan.com/address/0x2E9803942dAf364a803f4C01D3E49D431dDf1421" target="_blank" rel="noopener noreferrer">YST on BscScan</a><a href="https://bscscan.com/address/0x17dAc8A164Ce434fE36A2D6029Bf4431a22397e2" target="_blank" rel="noopener noreferrer">AMM on BscScan</a><a href="/">YStarToken Home</a></div></section></aside></div><footer>YStar DEX · Public Read-only Preview · BSC Mainnet · Trading disabled</footer></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/yst/favicon.ico">
+  <link rel="stylesheet" href="/ystar-theme.css">
+  <title>YStar DEX · YST / USDT</title>
+  <style>
+    :root {
+      color-scheme:dark;
+
+      --primary:#2563EB; --primary-hover:#2458D7; --cyan:#22D3EE;
+      --amber:#FFBF47; --amber-hover:#FFD36E; --amber-ink:#081629;
+
+      --success:#34D399; --danger:#FB7185; --warning:#FBBF24;
+      --token:var(--input);
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse 28rem 21rem at 50% 11rem,#163c713d,transparent 85%),var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+    button,input,select { font:inherit; }
+    button,summary,select { cursor:pointer; }
+    button,a,input,summary,select { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    [hidden] { display:none !important; }
+    h1,h2,h3,p,dl,dd { margin:0; }
+    a { color:var(--cyan); text-underline-offset:4px; }
+    .topbar { background:#080f20; border-bottom:1px solid var(--line); }
+    .top-inner { max-width:1200px; margin:auto; padding:11px 24px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:760; font-size:17px; white-space:nowrap; letter-spacing:-.03em; }
+    .mark,.coin { display:inline-grid; place-items:center; flex:none; width:28px; height:28px; border-radius:50%; font-weight:800; }
+    .mark { border-radius:9px; background:var(--input); color:var(--amber); box-shadow:inset 0 0 0 1px #ffbf4740; }
+    .nav { display:flex; align-items:center; justify-content:center; padding:3px; gap:3px; background:var(--surface); border-radius:999px; }
+    .nav button { border:0; border-radius:999px; background:transparent; color:var(--muted); min-height:39px; padding:0 17px; font-weight:650; }
+    .nav button:hover,.nav button[aria-selected=true] { background:var(--token); color:var(--text); }
+    .nav button[aria-selected=true] { color:var(--cyan); box-shadow:inset 0 -1px #22d3ee85; }
+    .wallet { justify-self:end; min-width:0; }
+    summary { list-style:none; }
+    summary::-webkit-details-marker { display:none; }
+    .wallet { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 13px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:999px; font-size:13px; font-weight:650; }
+    .wallet::before { content:""; flex:none; width:7px; height:7px; border:1px solid var(--cyan); border-radius:50%; }
+    .wallet-panel { width:min(100% - 32px, 360px); max-height:calc(100dvh - 32px); margin:auto; padding:18px; background:linear-gradient(155deg,#112745,var(--card) 52%); color:var(--text); border:1px solid var(--line); border-radius:17px; box-shadow:0 18px 45px #0009,0 0 24px #2563eb26; }
+    .wallet-panel:not([open]) { display:none; }
+    .wallet-panel::backdrop { background:#050916d9; }
+    .wallet-panel .heading { margin-bottom:12px; }
+    .wallet-close { min-height:44px; min-width:44px; }
+    .wallet-panel label { display:grid; gap:6px; }
+    .wallet-panel p { overflow-wrap:anywhere; margin-top:10px; }
+    main { margin:auto; padding:clamp(28px,6vw,67px) 16px 48px; }
+    .swap-shell,.activity { width:min(100%,450px); margin-inline:auto; }
+    .workspace { width:min(100%,760px); margin-inline:auto; }
+    .card { background:linear-gradient(155deg,#102442,var(--card) 54%); border:1px solid var(--line); border-radius:22px; padding:20px; min-width:0; box-shadow:0 12px 26px #02050d72,inset 0 1px #9ddfff12; }
+    .swap-shell { position:relative; border-color:#3983a0; box-shadow:0 0 30px #2563eb26,0 0 12px #22d3ee19,0 10px 22px #02050d80,inset 0 1px #b6efff26; }
+    .swap-shell::before { content:""; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,#67e7ffbf,transparent); pointer-events:none; }
+    .heading { display:flex; align-items:center; justify-content:space-between; gap:9px; flex-wrap:wrap; margin-bottom:16px; }
+    h1 { font-size:27px; line-height:1.15; letter-spacing:-.045em; }
+    h2 { font-size:20px; letter-spacing:-.025em; }
+    h3 { font-size:16px; }
+    .pair { color:var(--muted); font-size:13px; }
+    .network { display:inline-flex; align-items:center; gap:6px; color:var(--amber); font-size:12px; }
+    .network::before { content:""; width:6px; height:6px; background:var(--amber); border-radius:50%; }
+    .token-box { padding:13px 15px; border-radius:16px; background:linear-gradient(145deg,#0b1b30,#08162a 72%); box-shadow:inset 0 0 0 1px #31577e,inset 0 1px #83caff25; }
+    .token-label { color:var(--muted); font-size:13px; }
+    .token-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; min-height:53px; }
+    .token-row input,.amount-out { color:var(--text); font-weight:550; font-size:clamp(23px,7vw,35px); letter-spacing:-.045em; line-height:1.15; font-variant-numeric:tabular-nums; }
+    .token-row input { width:100%; min-width:0; border:0; background:none; padding:6px 0; }
+    input::placeholder { color:var(--muted); opacity:1; }
+    .amount-out { overflow-wrap:anywhere; }
+    .pill { display:inline-flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--line); border-radius:999px; color:var(--text); padding:4px 9px 4px 5px; font-size:14px; font-weight:700; white-space:nowrap; }
+    .coin { width:23px; height:23px; background:var(--primary); color:var(--text); }
+    .coin[data-token=USDT] { background:#1f665c; color:var(--text); }
+    .pill select { background:transparent; color:inherit; font-weight:inherit; border:0; min-height:33px; }
+    .pill option { background:var(--card); }
+    .pill:focus-within { border-color:var(--cyan); }
+    .reverse { display:flex; justify-content:center; position:relative; height:11px; z-index:1; }
+    .reverse button { align-self:center; width:46px; height:46px; border:4px solid var(--card); border-radius:15px; padding:0; background:var(--amber); color:var(--amber-ink); font-size:21px; box-shadow:0 3px 8px #0005; }
+    .reverse button:hover { background:var(--amber-hover); color:var(--amber-ink); }
+    .receive { padding-top:16px; }
+    .quote-details { margin-block:14px 0; padding:7px 12px; background:var(--surface); border-radius:12px; font-size:13px; }
+    .quote-details div + div { border-top:1px solid var(--line); }
+    .quote-details div:first-child dd { color:var(--text); font-weight:700; }
+    .quote-details div,.meta div { display:flex; justify-content:space-between; gap:12px; padding-block:6px; }
+    dt,.muted,small,output { color:var(--muted); }
+    dd { min-width:0; text-align:right; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+    .button,.field { min-height:46px; padding:8px 12px; border:1px solid var(--line); border-radius:11px; background:var(--input); color:var(--text); }
+    .button { font-weight:700; transition:background-color 140ms ease; }
+    .button:not(:disabled):hover { background:var(--line); }
+    .primary { background:linear-gradient(105deg,#1d4ed8,var(--primary)); border-color:transparent; color:var(--text); }
+    .primary:not(:disabled) { box-shadow:0 4px 17px #2563eb48; }
+    .primary:not(:disabled):hover { background:var(--primary-hover); color:var(--text); }
+    #quote-button:not(:disabled):focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    .button:disabled { cursor:default; background:var(--surface); color:#8fa4c1; border-color:var(--line); box-shadow:none; }
+    .field { width:100%; min-width:0; background:var(--input); }
+    .full { width:100%; margin-top:11px; }
+    .paired { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .actions { margin-top:10px; }
+    output { display:block; overflow-wrap:anywhere; font-size:13px; margin-top:8px; }
+    output:empty { display:none; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:13px; }
+    .metrics div { background:var(--token); padding:12px; border-radius:13px; min-width:0; box-shadow:inset 0 1px #87ceff18; }
+    .metrics dt { font-size:12px; }
+    .metrics dd { margin-top:4px; text-align:left; font-size:17px; font-weight:690; }
+    .metrics .spot-card { background:linear-gradient(145deg,#133657,var(--surface)); box-shadow:inset 0 1px #22d3ee55; }
+    .spot-card dd { color:var(--text); }
+    .snapshot-strip { margin-top:12px; padding:11px 13px; border:1px solid var(--line); border-radius:13px; }
+    .snapshot-strip strong { color:var(--text); font-size:14px; overflow-wrap:anywhere; }
+    .snapshot-strip small { display:block; margin-top:3px; overflow-wrap:anywhere; }
+    .snapshot-time { margin-top:8px; color:var(--muted); font-size:13px; }
+    #swap-pool-snapshot:has(#swap-pool-stale[hidden]) #swap-pool-label { color:var(--success); }
+    .snapshot-stale { color:var(--warning); }
+    .presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:9px; }
+    .presets .button { padding-inline:3px; font-size:13px; }
+    .presets button[aria-pressed=true] { border-color:var(--cyan); color:var(--cyan); }
+    .layout-gap { margin-top:11px; }
+    .field-label { display:grid; gap:6px; margin-top:10px; font-size:13px; color:var(--muted); }
+    .activity { margin-top:15px; padding:0 14px; border:1px solid var(--line); border-radius:13px; }
+    .activity summary { display:flex; align-items:center; justify-content:space-between; min-height:46px; font-weight:650; }
+    .activity summary::after { content:"+"; color:var(--cyan); font-size:19px; }
+    .activity[open] summary::after { content:"−"; }
+    .activity-body { border-top:1px solid var(--line); padding:11px 0 13px; display:grid; gap:8px; font-size:13px; overflow-wrap:anywhere; }
+    .notice { margin-top:9px; font-size:12px; color:var(--muted); }
+    .active-view:not([hidden]) { animation:appear 150ms ease-out; }
+    @keyframes appear { from { opacity:.55; } to { opacity:1; } }
+    @media (max-width:650px) {
+      .top-inner { padding-inline:16px; grid-template-columns:1fr auto; gap:10px; }
+      .nav { grid-row:2; grid-column:1/-1; justify-self:center; }
+      .nav button { min-height:44px; padding-inline:15px; }
+      .wallet { grid-column:2; grid-row:1; }
+      .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .liquidity-forms { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:375px) { .card { padding:14px; } .token-box { padding-inline:10px; } .pill { gap:4px; padding-right:5px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+    :root { --cyan:var(--blue); --amber:var(--gold); --amber-hover:#ffd071; --text-muted:var(--muted); --border:var(--line); }
+    body { background:radial-gradient(ellipse 540px 480px at 50% 260px,#103a583d,transparent 85%),var(--bg); }
+    .wallet { border-radius:10px; }
+    main { padding-top:clamp(22px,5vw,50px); }
+    .dex-nav { display:grid; justify-items:center; gap:12px; margin-bottom:16px; }
+    .dex-nav .nav { border:1px solid var(--line); width:max-content; padding:4px; border-radius:12px; }
+    .dex-nav .nav button { border-radius:8px; min-height:38px; }
+    .dex-nav .nav button[aria-selected=true] { background:#173a54; box-shadow:none; color:var(--cyan); }
+    .read-status { font-size:12px; color:var(--muted); }
+    .card,.wallet-panel { background:#0b1c30; box-shadow:0 10px 24px #03091152; }
+    .swap-shell { padding:17px; border-color:#21364a; }
+    .swap-shell .heading { margin-bottom:12px; }
+    .swap-shell::before { display:none; }
+    .token-box { padding:9px 12px; background:#081525; box-shadow:none; }
+    .receive { padding-top:13px; }
+    .token-row { min-height:42px; }
+    .coin { display:grid; place-items:center; width:24px; height:24px; line-height:1; }
+    .pill { gap:7px; padding:3px 8px 3px 5px; border-color:transparent; }
+    .token-balance { display:block; margin-top:2px; min-height:1.3em; font-size:11px; color:var(--muted); }
+    .coin[data-token=YST] { background:transparent url("/assets/yst/yst-logo.svg") center / contain no-repeat; color:transparent; }
+    .yst-label { display:inline-flex; align-items:center; gap:7px; }
+    .yst-label img { width:16px; height:16px; flex:none; }
+    .quote-details { margin-block:10px 0; padding:4px 10px; background:#0a192a; }
+    .quote-details div { padding-block:4px; }
+    .quote-details div + div { border-color:#22364a70; }
+    .swap-shell .button.primary:not(:disabled) { background:var(--amber); color:var(--amber-ink); border-color:transparent; box-shadow:none; }
+    .swap-shell .button.primary:not(:disabled):hover { background:var(--amber-hover); color:var(--amber-ink); }
+    .activity { margin-top:12px; background:#0a192a; border-color:#21364a; }
+    .activity summary::after { color:var(--amber); }
+    .dex-nav .nav button[aria-selected=true] { color:var(--amber); background:#14263a; }
+    @media (max-width:650px) { .dex-nav .nav button { min-height:44px; } .wallet { font-size:12px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header"><nav class="wrap site-nav" aria-label="Main navigation">
+    <a class="site-brand" href="/"><img src="/assets/yst/yst-logo.svg" alt=""><span>YStar <strong>DEX</strong></span></a>
+    <div class="site-links"><a href="/">Home</a><a href="/#token">Token</a><a href="/#ecosystem">Ecosystem</a><a href="/#docs">Docs</a></div>
+    <button class="ys-button ghost site-action wallet" id="wallet-chip" type="button" disabled>Wallet access disabled</button>
+  </nav></header>
+  <main>
+    <div class="dex-nav">
+      <span class="read-status">Read-only preview</span>
+      <nav class="nav" role="tablist" aria-label="DEX views">
+        <button id="swap-tab" type="button" role="tab" aria-controls="swap-panel" aria-selected="true">Swap</button>
+        <button id="liquidity-tab" type="button" role="tab" aria-controls="liquidity-panel" aria-selected="false" tabindex="-1">Liquidity</button>
+        <button id="pool-tab" type="button" role="tab" aria-controls="pool-panel" aria-selected="false" tabindex="-1">Pool</button>
+      </nav>
+    </div>
+    <section class="card swap-shell active-view" id="swap-panel" role="tabpanel" aria-labelledby="swap-tab">
+      <div class="heading"><div><h1>Swap</h1><p class="pair">YStar pool · YST / USDT</p></div><span class="network">BNB Smart Chain</span></div>
+      <div class="token-box">
+        <label class="token-label" for="amount">You pay</label>
+        <div class="token-row">
+          <input id="amount" type="text" inputmode="decimal" maxlength="100" placeholder="0.00" autocomplete="off">
+          <div class="pill">
+            <span id="pay-icon" class="coin" data-token="USDT" aria-hidden="true">₮</span>
+            <select id="direction" aria-label="Pay token">
+              <option value="USDT_TO_YST">USDT</option><option value="YST_TO_USDT">YST</option>
+            </select>
+          </div>
+        </div>
+        <small class="token-balance" id="pay-balance">Balance unavailable</small>
+      </div>
+      <div class="reverse"><button type="button" id="reverse-direction" aria-label="Reverse swap direction"><span aria-hidden="true">⇅</span></button></div>
+      <div class="token-box receive">
+        <p class="token-label">You receive <small>· Estimate</small></p>
+        <div class="token-row">
+          <p id="estimate" class="amount-out">—</p>
+          <span class="pill"><span id="receive-icon" class="coin" data-token="YST" aria-hidden="true">✦</span><span id="receive-token">YST</span></span>
+        </div>
+        <small class="token-balance" id="receive-balance">Balance unavailable</small>
+      </div>
+      <dl class="quote-details" aria-label="Quote details">
+        <div><dt>Minimum received</dt><dd id="minimum">—</dd></div>
+        <div><dt>Slippage tolerance</dt><dd id="slippage">—</dd></div>
+        <div><dt>Price impact (excluding fee)</dt><dd id="impact">—</dd></div>
+        <div><dt>AMM fee</dt><dd id="fee">—</dd></div>
+      </dl>
+      <button id="quote-button" type="button" class="button primary full" disabled>Get quote</button>
+      <output id="quote-status" aria-live="polite"></output>
+      <div class="snapshot-strip" id="swap-pool-snapshot" hidden>
+        <small id="swap-pool-label">Verified pool snapshot</small><strong id="swap-pool-spot"></strong>
+        <small id="swap-pool-summary"></small>
+        <small id="swap-pool-time"></small>
+        <small class="snapshot-stale" id="swap-pool-stale" hidden>Data may be outdated</small>
+      </div>
+      <div class="paired actions"><button id="approve" type="button" class="button" disabled>Approve</button><button id="swap" type="button" class="button" disabled>Swap</button></div>
+      <p class="notice">Read-only preview · transaction actions disabled</p>
+    </section>
+
+    <section class="workspace" id="pool-overview" aria-labelledby="pool-title" hidden>
+      <div class="card">
+        <div class="heading"><h2 id="pool-title"><span class="yst-label"><img src="/assets/yst/yst-16.png" width="16" height="16" alt=""> YST / USDT pool</span></h2><span class="network">BNB Smart Chain</span></div>
+        <dl class="metrics">
+          <div><dt><span class="yst-label"><img src="/assets/yst/yst-16.png" width="16" height="16" alt=""> YST reserves</span></dt><dd id="reserve-yst">—</dd></div>
+          <div><dt>USDT reserves</dt><dd id="reserve-usdt">—</dd></div>
+          <div class="spot-card"><dt>Spot price</dt><dd id="spot">—</dd></div>
+          <div><dt>Total liquidity units</dt><dd id="total">—</dd></div>
+          <div><dt>Your liquidity units</dt><dd id="owned">—</dd></div>
+          <div><dt>Your pool share</dt><dd id="share">—</dd></div>
+        </dl>
+        <button id="pool-read" type="button" class="button primary full" disabled>Refresh pool data</button>
+        <p class="snapshot-time" id="pool-time" hidden></p>
+        <p class="snapshot-time snapshot-stale" id="pool-stale" hidden>Data may be outdated</p>
+        <output id="pool-status" aria-live="polite">Pool refresh is disabled in this preview.</output>
+      </div>
+    </section>
+
+    <section class="workspace active-view layout-gap" id="liquidity-panel" role="tabpanel" aria-labelledby="liquidity-tab" hidden>
+      <div class="paired liquidity-forms">
+        <div class="card">
+          <h2>Add liquidity</h2>
+          <label class="field-label"><span class="yst-label"><img src="/assets/yst/yst-16.png" width="16" height="16" alt=""> YST amount</span><input class="field" id="add-yst" type="text" inputmode="decimal" maxlength="100" placeholder="0.00"></label>
+          <label class="field-label">USDT at pool ratio<input class="field" id="add-usdt" readonly placeholder="—"></label>
+          <output id="add-result" aria-live="polite">Deposit estimates are unavailable in this preview.</output>
+          <button id="add" type="button" class="button full" disabled>Add liquidity</button>
+        </div>
+        <div class="card">
+          <h2>Remove liquidity</h2>
+          <label class="field-label">Position to withdraw (%)<input class="field" id="remove-percent" type="text" inputmode="decimal" maxlength="22" placeholder="0–100"></label>
+          <div class="presets" role="group" aria-label="Withdrawal estimate presets">
+            <button class="button" type="button" data-withdraw-percent="25" aria-pressed="false">25%</button>
+            <button class="button" type="button" data-withdraw-percent="50" aria-pressed="false">50%</button>
+            <button class="button" type="button" data-withdraw-percent="75" aria-pressed="false">75%</button>
+            <button class="button" type="button" data-withdraw-percent="100" aria-pressed="false">100%</button>
+          </div>
+          <output id="remove-result" aria-live="polite">Withdrawal estimates are unavailable in this preview.</output>
+          <button id="remove" type="button" class="button full" disabled>Remove liquidity</button>
+        </div>
+      </div>
+      <p class="notice">Estimates only · liquidity actions disabled</p>
+    </section>
+
+    <section class="workspace active-view layout-gap card" id="pool-panel" role="tabpanel" aria-labelledby="pool-tab" hidden>
+      <h2>Pool details</h2>
+      <dl class="meta">
+        <div><dt>Snapshot block</dt><dd id="block">—</dd></div>
+        <div><dt>Swap fee</dt><dd id="pool-fee">—</dd></div>
+        <div><dt>SimpleAMMV4</dt><dd id="amm">0x17dac8a164ce434fe36a2d6029bf4431a22397e2</dd></div>
+      </dl>
+    </section>
+
+    <details class="activity">
+      <summary>Transaction status</summary>
+      <div class="activity-body">
+        <p id="intent" role="status">Transaction history is unavailable in this preview.</p>
+      </div>
+    </details>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>YStar DEX &middot; BNB Smart Chain</span><div class="footer-links"><a href="/#token">Token information</a><a href="/#docs">Documentation</a><a href="/">YStar website</a></div></div></footer>
+<script type="module">
+const $ = id => document.getElementById(id);
+const set = (id, text) => (typeof id === "string" ? $(id) : id).textContent = text;
+const directionPicker = $("direction");
+function renderDirection() {
+  const payYST = directionPicker.value === "YST_TO_USDT";
+  const pay = payYST ? "YST" : "USDT";
+  const receive = payYST ? "USDT" : "YST";
+  set("receive-token", receive);
+  for (const [icon, token] of [["pay-icon", pay], ["receive-icon", receive]]) {
+    $(icon).dataset.token = token;
+    set(icon, token === "YST" ? "✦" : "₮");
+  }
+  $("reverse-direction").setAttribute("aria-label", payYST
+    ? "Reverse direction to pay USDT and receive YST" : "Reverse direction to pay YST and receive USDT");
+}
+directionPicker.addEventListener("change", () => {
+  renderDirection();
+});
+$("reverse-direction").addEventListener("click", () => {
+  directionPicker.value = directionPicker.value === "YST_TO_USDT" ? "USDT_TO_YST" : "YST_TO_USDT";
+  directionPicker.dispatchEvent(new Event("change", {bubbles: true}));
+});
+renderDirection();
+
+const withdrawal = $("remove-percent");
+const presets = [...document.querySelectorAll("[data-withdraw-percent]")];
+withdrawal.addEventListener("input", () => {
+  for (const preset of presets) {
+    preset.setAttribute("aria-pressed", String(withdrawal.value === preset.dataset.withdrawPercent));
+  }
+});
+for (const preset of presets) {
+  preset.addEventListener("click", () => {
+    withdrawal.value = preset.dataset.withdrawPercent;
+    withdrawal.dispatchEvent(new Event("input"));
+  });
+}
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(tab) {
+  $("pool-overview").hidden = tab.id === "swap-tab";
+  for (const other of tabs) {
+    const active = other === tab;
+    other.setAttribute("aria-selected", String(active));
+    other.tabIndex = active ? 0 : -1;
+    $(other.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", event => {
+    const next = {ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length,
+      Home: 0, End: tabs.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  });
+});
+</script>
+</body>
+</html>
